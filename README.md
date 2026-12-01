@@ -4,6 +4,17 @@ Adaptação documentada para um HY300 com Rockchip RK3326 e Android 11. Mantém 
 
 **Comece pelo [guia completo](docs/GUIA-HY300.md)** ou baixe o [PDF](docs/Guia-HY300.pdf).
 
+## Controle pelo celular
+
+Agora há um controle independente que mantém o Projectivy. Instale os dois APKs **no projetor**: o serviço e o painel. No Android ou iPhone, abra o QR/endereço no navegador, digite o código mostrado na projeção e adicione à tela inicial. Não precisa instalar APK no celular.
+
+- [Como instalar e usar o controle](docs/CONTROLE-REMOTO.md)
+- [Baixar os APKs](https://github.com/willianbrescovit/projetor-hy300-otimizador/releases/tag/v0.2.0)
+- [Código do controle](controle-remoto/)
+- [Registro de validação](docs/VALIDACAO-CONTROLE.md)
+
+O serviço usa um socket Unix interno do Android; a porta ADB 5555 não fica aberta na rede. A página usa HTTP local na porta 8080, com pareamento. A separação em dois APKs contorna o encerramento forçado de apps ao sair de uma tela neste firmware.
+
 ## Compatibilidade
 
 Validado em **um aparelho**, com 1 GB de RAM, 8 GB anunciados e este firmware:
@@ -49,7 +60,9 @@ Esses números descrevem aquela sessão, não uma promessa para todo HY300. Não
 - `otimizar.py`: diagnóstico, aplicação básica e restauração do próprio backup.
 - `tests/test_otimizar.py`: verificações com ADB simulado, sem aparelho real.
 
-Não distribuímos APKs, credenciais, backups privados, firmware ou ferramentas para remover recursos premium. Não foi instalado receptor Chromecast/AirPlay no aparelho de referência.
+Distribuímos apenas os APKs próprios do controle. Não distribuímos APKs de terceiros, credenciais, backups privados, firmware ou ferramentas para remover recursos premium. Não foi instalado receptor Chromecast/AirPlay no aparelho de referência.
+
+O PDF Forttilo enviado pelo autor foi preservado. Para a correção do acesso via Termux e para o controle novo, consulte os guias Markdown atualizados.
 
 ## Créditos
 

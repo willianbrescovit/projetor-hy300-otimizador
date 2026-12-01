@@ -5,3 +5,8 @@ __pycache__/
 .env
 *.log
 .DS_Store
+
+controle-remoto/out/
+*.jks
+*.keystore
+controle-remoto/painel/out/

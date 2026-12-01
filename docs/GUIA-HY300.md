@@ -74,20 +74,19 @@ ssh -p 8022 USUARIO@192.168.1.50
 
 A senha é digitada sem aparecer na tela. Também é possível cadastrar uma chave pública SSH para não digitar a senha a cada acesso; nunca copie sua chave privada para o projetor ou para o GitHub. Não abra portas no roteador e não desative o firewall do computador para fazer isso funcionar.
 
-Já conectado ao Termux, verifique o binário administrativo que encontramos no nosso firmware:
+Já conectado ao Termux, use o setprop do Android para abrir o ADB temporário no firmware validado:
 
 ```bash
-/system/xbin/su 0 id
+/system/bin/setprop service.adb.listen_addrs ''
+/system/bin/setprop service.adb.tcp.port 5555
+/system/bin/setprop ctl.restart adbd
 ```
 
-Somente se retornar uid=0, habilite o ADB temporário:
+Depois volte ao terminal do computador e rode adb connect. Este firmware com SELinux permissivo aceitou esses comandos sem root no Termux. A permissão precisa ser verificada em outros aparelhos; não instale root para contorná-la.
 
-```bash
-/system/xbin/su 0 setprop service.adb.tcp.port 5555
-/system/xbin/su 0 setprop ctl.restart adbd
-```
+Correção confirmada em 1 de dezembro de 2026: `/system/xbin/su` é executável pelo usuário shell do ADB, mas não pelo usuário comum do Termux. Se você vir Permission denied no Termux, isso não indica que digitou a senha errada. Quando necessário, o acesso administrativo das etapas avançadas é feito por `adb shell su 0`, depois de estabelecer o ADB.
 
-Depois volte ao terminal do computador e rode adb connect. Isso muda o serviço em execução, sem instalar root ou regravar o firmware. Não instale ferramentas de root se su não existir. Sem ADB de rede, USB em modo dispositivo ou privilégio já disponível, esta alternativa pode não funcionar naquele firmware.
+Se você instalar o Controle HY300, ele troca o ADB TCP por um socket Unix interno. Isso protege a porta administrativa de rede; veja [o guia do controle](CONTROLE-REMOTO.md). Não reabra TCP enquanto estiver apenas usando o controle pelo celular.
 
 ## 5 Conferir o aparelho e guardar o estado
 
@@ -282,8 +281,8 @@ Depois confira no controle se o Projectivy abriu, se Wi-Fi e YouTube funcionam e
 Ao terminar, desligue Internet Adb e Depuração USB pelas configurações. Se abriu o ADB por su, encerre-o pelo Termux ou SSH:
 
 ```bash
-/system/xbin/su 0 setprop service.adb.tcp.port 0
-/system/xbin/su 0 setprop ctl.restart adbd
+/system/bin/setprop service.adb.tcp.port 0
+/system/bin/setprop ctl.restart adbd
 pkill sshd
 ```
 

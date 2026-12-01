@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.com.forttilo.hy300.painel" android:versionCode="4" android:versionName="0.2.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32"/>
+ <uses-permission android:name="br.com.forttilo.hy300.controle.ACCESS_CONTROL"/>
+ <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+ <queries><package android:name="br.com.forttilo.hy300.controle"/></queries>
+ <application android:label="Controle HY300" android:icon="@drawable/icone" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+  <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="android.intent.category.LEANBACK_LAUNCHER"/></intent-filter></activity>
+ </application>
+</manifest>
